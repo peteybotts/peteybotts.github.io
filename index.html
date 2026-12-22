@@ -23,22 +23,43 @@
     </header>
 
     <div class="gallery">
+
         <div class="riso" role="img" aria-label="bird">
             <div class="ink orange" style="background-image: url('/images/bird-orange.png');"></div>
             <div class="ink blue" style="background-image: url('/images/bird-blue.png');"></div>
             <div class="ink lime" style="background-image: url('/images/bird-lime.png');"></div>
         </div>
+
+        <div class="riso portrait" role="img" aria-label="bird">
+            <div class="ink orange" style="background-image: url('/images/river-orange.png');"></div>
+            <div class="ink blue" style="background-image: url('/images/river-blue.png');"></div>
+            <div class="ink lime" style="background-image: url('/images/river-lime.png');"></div>
+        </div>
+
     </div>
 
-    <script>
-    const distance = 2;  // how far each ink shifts, in px
+    <dialog class="zoom"></dialog>
 
-    document.querySelectorAll('.orange, .lime').forEach(function (layer) {
-        const angle = Math.random() * 2 * Math.PI;
-        const x = Math.cos(angle) * distance;
-        const y = Math.sin(angle) * distance;
-        layer.style.transform = `translate(${x}px, ${y}px)`;
-    });
+    <script>
+      const distance = 2;  // how far each ink shifts, in px
+
+      document.querySelectorAll('.orange, .lime').forEach(function (layer) {
+          const angle = Math.random() * 2 * Math.PI;
+          const x = Math.cos(angle) * distance;
+          const y = Math.sin(angle) * distance;
+          layer.style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+     const zoom = document.querySelector('.zoom');
+
+      document.querySelectorAll('.gallery .riso').forEach(function (image) {
+        image.addEventListener('click', function () {
+          zoom.replaceChildren(image.cloneNode(true));
+          zoom.showModal();
+        });
+      });
+
+    zoom.addEventListener('click', function () { zoom.close(); });
     </script>
 
   </body>
