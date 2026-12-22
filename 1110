@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+
+<html lang="en">
+  <head>
+    <title>petey botts</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   </head>
+
+  <body>
+
+    <header>
+      <h1>petey botts</h1>
+      <nav>
+        <ul>
+          <li class="italic-on-hover"><a href="/">home</a></li>
+          <li class="italic-on-hover"><a href="/1110" aria-current="page">1110</a></li>
+          <li class="italic-on-hover"><a href="/untitled-collaboration">untitled collaboration</a></li>
+          <li class="italic-on-hover"><a href="/about">about</a></li>
+        </ul>
+      </nav>
+    </header>
+    
+    
+  </body>
+</html>
