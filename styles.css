@@ -50,7 +50,7 @@ nav a[aria-current="page"] { text-decoration: underline; }
 .riso {
   position: relative;
   width: min(360px, 100%);
-  aspect-ratio: 3 / 4;       
+  aspect-ratio: 4 / 3;       
   isolation: isolate;
   background: var(--white);        
 }
