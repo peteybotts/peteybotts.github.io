@@ -71,7 +71,7 @@ nav a[aria-current="page"] { text-decoration: underline; }
   display: grid;
   grid-template-columns: repeat(auto-fit, min(360px, 100%));
   gap: 24px;                 
-  justify-content: center;
+  justify-content: left;
   align-items: center;
   padding: 24px 0;
 }
