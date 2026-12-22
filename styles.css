@@ -98,10 +98,10 @@ nav a[aria-current="page"] { text-decoration: underline; }
 }
 
 .blue   { background-color: var(--blue); }
-.orange  { background-color: var(--orange); transform: translate(1px, -1px); }
-.lime { background-color: var(--lime); transform: translate(-1px, 1px); }
+.orange  { background-color: var(--orange); }
+.lime { background-color: var(--lime); }
 
-.gallery {
+.grid-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, min(360px, 100%));
   gap: 24px;                 
@@ -110,7 +110,7 @@ nav a[aria-current="page"] { text-decoration: underline; }
   padding: 0 1em 24px;
 }
 
-.gallery .riso { cursor: zoom-in; }
+.grid-gallery .riso { cursor: zoom-in; }
 
 .zoom {
   padding: 0;
