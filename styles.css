@@ -73,5 +73,5 @@ nav a[aria-current="page"] { text-decoration: underline; }
   gap: 24px;                 
   justify-content: left;
   align-items: center;
-  padding: 24px 0;
+  padding: 0 1em 24px;
 }
