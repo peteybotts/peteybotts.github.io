@@ -138,6 +138,7 @@ nav a[aria-current="page"] { text-decoration: underline; }
   .strip { 
     flex-direction: row;
     overflow-x: auto;
+    padding: 0 1em 24px;
   }
   .strip img {width: 1080px;}
 }
