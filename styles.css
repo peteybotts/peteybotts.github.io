@@ -180,3 +180,8 @@ nav a[aria-current="page"] { text-decoration: underline; }
   }
   .scatter .riso { --long: 540px; }
 }
+
+.scatter .riso { cursor: zoom-in; }
+
+.collab .riso { --ratio: 3 / 2; }
+.collab .riso.portrait { --ratio: 2 / 3; }

@@ -76,6 +76,8 @@
       </div>
     </div>
 
+    <dialog class="zoom collab"></dialog>
+
     <script>
       const distance = 2;  // how far each ink shifts, in px
 
@@ -88,10 +90,21 @@
 
      const spots = ['flex-start', 'center', 'flex-end'];
 
-      document.querySelectorAll('.scatter .riso.portrait').forEach(function (image) {
+      document.querySelectorAll('.scatter .riso').forEach(function (image) {
         const pick = Math.floor(Math.random() * spots.length);
         image.style.alignSelf = spots[pick];
       });
+
+      const zoom = document.querySelector('.zoom');
+
+      document.querySelectorAll('.scatter .riso').forEach(function (image) {
+        image.addEventListener('click', function () {
+          zoom.replaceChildren(image.cloneNode(true));
+          zoom.showModal();
+        });
+      });
+
+      zoom.addEventListener('click', function () { zoom.close(); });
     </script>
     
   </body>
