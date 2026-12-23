@@ -117,14 +117,21 @@ nav a[aria-current="page"] { text-decoration: underline; }
   flex-direction: column;
   align-items: center;
   gap: 24px;
+  background: var(--white);
+  isolation: isolate;
 }
 
-.strip picture { flex: none; }
+.strip picture { 
+  flex: none; 
+  background: var(--soot);
+  mix-blend-mode: multiply;
+}
 
 .strip img {
   display: block;
   width: 360px;
   image-rendering: pixelated;
+  mix-blend-mode: screen;
 }
 
 @media (min-width: 1100px) {
