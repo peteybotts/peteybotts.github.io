@@ -112,6 +112,29 @@ nav a[aria-current="page"] { text-decoration: underline; }
 
 .grid-gallery .riso { cursor: zoom-in; }
 
+.strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.strip picture { flex: none; }
+
+.strip img {
+  display: block;
+  width: 360px;
+  image-rendering: pixelated;
+}
+
+@media (min-width: 1100px) {
+  .strip { 
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .strip img {width: 1080px;}
+}
+
 .zoom {
   padding: 0;
   border: none;
