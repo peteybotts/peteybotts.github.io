@@ -19,3 +19,6 @@
   - smallest block size
   - default block density
   - black ink (color is set in styles.css)
+
+## before committing images
+-run through imageoptim, lossy off
