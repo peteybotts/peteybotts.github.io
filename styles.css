@@ -83,7 +83,6 @@ nav a[aria-current="page"] { text-decoration: underline; }
   position: relative;
   width: min(360px, 100%);
   aspect-ratio: var(--ratio);
-  isolation: isolate;
   background: var(--white);
 }
 
