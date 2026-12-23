@@ -156,3 +156,27 @@ nav a[aria-current="page"] { text-decoration: underline; }
 .zoom::backdrop { background: rgb(30 22 18 / 0.85); }
 
 .zoom .riso { width: min(1080px, 95vw, 95vh * var(--ratio)); }
+
+.scatter .riso {
+  --ratio: 3 / 2;
+  --long: 360px;
+  flex: none;
+  width: var(--long);
+}
+.scatter .riso.portrait {
+  --ratio: 2 / 3;
+  width: calc(var(--long) * 2 / 3);
+}
+
+.scatter {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1100px) {
+  .scatter { 
+    min-height: 80dvh;
+    max-width: none; 
+  }
+  .scatter .riso { --long: 540px; }
+}
