@@ -184,3 +184,17 @@ nav a[aria-current="page"] { text-decoration: underline; }
 
 .collab .riso { --ratio: 3 / 2; }
 .collab .riso.portrait { --ratio: 2 / 3; }
+
+@media (min-width: 1100px) {
+  .side-scroll {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 8px);
+    margin-bottom: 0;
+  }
+  .side-scroll .strip {
+    flex: 1 0 auto;
+    align-items: flex-start;
+  }
+  .scatter { padding-bottom: 10dvh; }
+}
