@@ -1,13 +1,20 @@
+/* ---------- colors ---------- */
+
 :root {
+  /* riso inks */
   --blue: #3255a4;
   --orange: #ff6c2f;
   --lime: #e3ed55;
 
+  /* everything else */
   --dykem: #0a1c69;
   --machine: #2d4f37;
   --soot: #1e1612;
-  --white: #f5f4f4;
+  --white: #f5f4f4;  /* the "paper" */
 }
+
+
+/* ---------- page basics ---------- */
 
 body {
   background-color: var(--white);
@@ -15,48 +22,66 @@ body {
   font-family: Menlo, "Lucida Console", "Courier New", monospace;
 }
 
+p { text-align: center; }
+
+
+/* ---------- header + nav ---------- */
+
 header {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 15px 15px;
-  flex-wrap: wrap;
   padding: 1em;
 }
 
 h1 {
+  margin: 0;
   font-family: "Helvetica", "Arial", sans-serif;
   font-size: 30px;
   font-weight: 400;
   white-space: nowrap;
-  margin: 0;
 }
 
-p { text-align: center; }
-
-.italic-on-hover:hover { font-style: italic; }
-
 nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    padding:0;
-    gap: 15px;
-    margin: 0;
-    list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 nav a { color: inherit; text-decoration: none; }
 nav a[aria-current="page"] { text-decoration: underline; }
 
+.italic-on-hover:hover { font-style: italic; }
+
+
+/* ---------- text box (about) ---------- */
+
+/* fills the window (minus the browser's 8px body margins) so the box can center in it */
+.centered {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 16px);
+}
+
 .box {
-  border: 2px ridge var(--dykem);
-  border-radius: 10px;
-  padding: 1rem;
-  margin-left: auto;
-  margin-right: auto;
   box-sizing: border-box;
   max-width: 450px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem;
+  border: 2px ridge var(--dykem);
+  border-radius: 10px;
   box-shadow: 5px 5px 10px var(--blue);
   background-color: var(--white);
+}
+
+.centered .box {
+  width: 100%;
+  margin: auto;
 }
 
 .box a {
@@ -67,17 +92,10 @@ nav a[aria-current="page"] { text-decoration: underline; }
 
 .box a:hover { font-style: italic; }
 
-.centered {
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100dvh - 16px);
-}
 
-.centered .box {
-  width: 100%;
-  margin: auto;
-}
+/* ---------- riso images (home + untitled collaboration) ---------- */
 
+/* one .riso holds three stacked .ink layers */
 .riso {
   --ratio: 4 / 3;
   position: relative;
@@ -92,40 +110,47 @@ nav a[aria-current="page"] { text-decoration: underline; }
   position: absolute;
   inset: 0;
   background-size: 100% 100%;
-  background-blend-mode: screen;   
-  mix-blend-mode: multiply;        
+  background-blend-mode: screen;  /* black dots take the ink color, white stays white */
+  mix-blend-mode: multiply;       /* inks darken each other and the paper; white disappears */
 }
 
-.blue   { background-color: var(--blue); }
-.orange  { background-color: var(--orange); }
+.blue { background-color: var(--blue); }
+.orange { background-color: var(--orange); }
 .lime { background-color: var(--lime); }
+
+
+/* ---------- home grid ---------- */
 
 .grid-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, min(360px, 100%));
-  gap: 24px;                 
+  grid-template-columns: repeat(auto-fit, min(360px, 100%));  /* as many columns as fit */
   justify-content: left;
   align-items: start;
+  gap: 24px;
   padding: 0 1em 24px;
 }
 
-.grid-gallery .riso { cursor: zoom-in; }
 
+/* ---------- strips (1110 + untitled collaboration) ---------- */
+
+/* a column on small screens, a side-scrolling row at 1100px and up */
 .strip {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
   background: var(--white);
-  isolation: isolate;
+  isolation: isolate;  /* photos blend with this background and nothing behind it */
 }
 
-.strip picture { 
-  flex: none; 
-  background: var(--soot);
+/* 1110 photos: same two blends as .ink, split across two elements */
+.strip picture {
+  flex: none;
+  background: var(--soot);  /* ink color */
   mix-blend-mode: multiply;
 }
 
+/* the fixed widths (360px here, 1080px below) keep the dither dots on whole screen pixels */
 .strip img {
   display: block;
   width: 360px;
@@ -134,67 +159,84 @@ nav a[aria-current="page"] { text-decoration: underline; }
 }
 
 @media (min-width: 1100px) {
-  .strip { 
-    flex-direction: row;
-    overflow-x: auto;
-    padding: 0 1em 24px;
-  }
-  .strip img {width: 1080px;}
-}
-
-.zoom {
-  padding: 0;
-  border: none;
-  background: none;
-  max-width: none;
-  max-height: none;
-  overflow: visible;
-  cursor: zoom-out;
-}
-
-.zoom::backdrop { background: rgb(30 22 18 / 0.85); }
-
-.zoom .riso { width: min(1080px, 95vw, 95vh * var(--ratio)); }
-
-.scatter .riso {
-  --ratio: 3 / 2;
-  --long: 360px;
-  flex: none;
-  width: var(--long);
-}
-.scatter .riso.portrait {
-  --ratio: 2 / 3;
-  width: calc(var(--long) * 2 / 3);
-}
-
-.scatter {
-  max-width: 360px;
-  margin: 0 auto;
-}
-
-@media (min-width: 1100px) {
-  .scatter { 
-    min-height: 80dvh;
-    max-width: none; 
-  }
-  .scatter .riso { --long: 540px; }
-}
-
-.scatter .riso { cursor: zoom-in; }
-
-.collab .riso { --ratio: 3 / 2; }
-.collab .riso.portrait { --ratio: 2 / 3; }
-
-@media (min-width: 1100px) {
+  /* on <body>: stretches the strip so its scroll bar sits at the bottom of the window */
   .side-scroll {
     display: flex;
     flex-direction: column;
     min-height: calc(100dvh - 8px);
     margin-bottom: 0;
   }
+
+  .strip {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0 1em 24px;
+  }
+
   .side-scroll .strip {
     flex: 1 0 auto;
     align-items: flex-start;
   }
-  .scatter { padding-bottom: 10dvh; }
+
+  .strip img { width: 1080px; }
 }
+
+
+/* ---------- untitled collaboration ---------- */
+
+/* keep below the strip rules, since .scatter overrides some of them */
+
+/* only as wide as a landscape photo, which limits how far portraits can shift */
+.scatter {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+/* --long is the long side of every photo, landscape or portrait */
+.scatter .riso {
+  --ratio: 3 / 2;
+  --long: 360px;
+  flex: none;
+  width: var(--long);
+}
+
+.scatter .riso.portrait {
+  --ratio: 2 / 3;
+  width: calc(var(--long) * 2 / 3);
+}
+
+@media (min-width: 1100px) {
+  .scatter {
+    min-height: 80dvh;
+    max-width: none;
+    padding-bottom: 10dvh;  /* more = less room for photos to move up and down */
+  }
+
+  .scatter .riso { --long: 540px; }
+}
+
+
+/* ---------- zoom ---------- */
+
+.grid-gallery .riso,
+.scatter .riso { cursor: zoom-in; }
+
+/* the <dialog> that a clicked image gets copied into */
+.zoom {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: none;
+  overflow: visible;
+  cursor: zoom-out;
+}
+
+.zoom::backdrop { background: rgb(30 22 18 / 0.85); }
+
+/* as big as fits the window, up to 1080px wide */
+.zoom .riso { width: min(1080px, 95vw, 95vh * var(--ratio)); }
+
+/* the copy isn't inside .scatter, so it needs these shapes again */
+.collab .riso { --ratio: 3 / 2; }
+.collab .riso.portrait { --ratio: 2 / 3; }

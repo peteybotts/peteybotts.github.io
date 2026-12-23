@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<meta charset="utf-8">
-
 <html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>petey botts</title>
     <link rel="stylesheet" href="styles.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   </head>
+  </head>
 
   <body class="side-scroll">
 
@@ -22,9 +21,10 @@
         </ul>
       </nav>
     </header>
-    
+
+    <!-- each photo is three grayscale files, one per ink; styles.css colors and stacks them -->
     <div class="strip scatter">
-           <div class="riso" role="img" aria-label="the orb">
+      <div class="riso" role="img" aria-label="the orb">
         <div class="ink orange" style="background-image: url('/images/untitled-collaboration/untitled-collab-001-orange.png');"></div>
         <div class="ink blue" style="background-image: url('/images/untitled-collaboration/untitled-collab-001-blue.png');"></div>
         <div class="ink lime" style="background-image: url('/images/untitled-collaboration/untitled-collab-001-lime.png');"></div>
@@ -81,20 +81,23 @@
     <script>
       const distance = 2;  // how far each ink shifts, in px
 
+      // misregistration: nudge orange and lime in a random direction, blue stays put
       document.querySelectorAll('.orange, .lime').forEach(function (layer) {
-          const angle = Math.random() * 2 * Math.PI;
-          const x = Math.cos(angle) * distance;
-          const y = Math.sin(angle) * distance;
-          layer.style.transform = `translate(${x}px, ${y}px)`;
+        const angle = Math.random() * 2 * Math.PI;
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+        layer.style.transform = `translate(${x}px, ${y}px)`;
       });
 
-     const spots = ['flex-start', 'center', 'flex-end'];
+      // put each photo at a random spot: top/middle/bottom in a row, left/center/right in a column
+      const spots = ['flex-start', 'center', 'flex-end'];
 
       document.querySelectorAll('.scatter .riso').forEach(function (image) {
         const pick = Math.floor(Math.random() * spots.length);
         image.style.alignSelf = spots[pick];
       });
 
+      // zoom: copy the clicked image into the dialog, click again to close
       const zoom = document.querySelector('.zoom');
 
       document.querySelectorAll('.scatter .riso').forEach(function (image) {
@@ -106,6 +109,6 @@
 
       zoom.addEventListener('click', function () { zoom.close(); });
     </script>
-    
+
   </body>
 </html>

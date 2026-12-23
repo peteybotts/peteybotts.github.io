@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<meta charset="utf-8">
-
 <html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>petey botts</title>
     <link rel="stylesheet" href="styles.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   </head>
+  </head>
 
   <body class="side-scroll">
+
     <header>
       <h1>petey botts</h1>
       <nav>
@@ -22,7 +22,13 @@
       </nav>
     </header>
 
-    <div class = "strip">
+    <!--
+      which file loads:
+        window 1100px or wider: L (1080x720)
+        narrower, 2x screen:    M (720x480)
+        narrower, 3x screen:    L
+    -->
+    <div class="strip">
       <picture>
         <source media="(min-width: 1100px)" srcset="/images/1110-night/1110-night-001_L.png">
         <img src="/images/1110-night/1110-night-001_M.png"
@@ -126,5 +132,6 @@
             alt="payday plant">
       </picture>
     </div>
+
   </body>
 </html>

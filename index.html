@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<meta charset="utf-8">
-
 <html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>petey botts</title>
     <link rel="stylesheet" href="styles.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   </head>
+  </head>
 
   <body>
 
@@ -23,44 +22,43 @@
       </nav>
     </header>
 
+    <!-- each image is three grayscale files, one per ink; styles.css colors and stacks them -->
     <div class="grid-gallery">
+      <div class="riso portrait" role="img" aria-label="squid">
+        <div class="ink orange" style="background-image: url('/images/home/squid-orange.png');"></div>
+        <div class="ink blue" style="background-image: url('/images/home/squid-blue.png');"></div>
+        <div class="ink lime" style="background-image: url('/images/home/squid-lime.png');"></div>
+      </div>
 
-        <div class="riso portrait" role="img" aria-label="squid">
-            <div class="ink orange" style="background-image: url('/images/home/squid-orange.png');"></div>
-            <div class="ink blue" style="background-image: url('/images/home/squid-blue.png');"></div>
-            <div class="ink lime" style="background-image: url('/images/home/squid-lime.png');"></div>
-        </div>
+      <div class="riso portrait" role="img" aria-label="vase">
+        <div class="ink orange" style="background-image: url('/images/home/vase-orange.png');"></div>
+        <div class="ink blue" style="background-image: url('/images/home/vase-blue.png');"></div>
+        <div class="ink lime" style="background-image: url('/images/home/vase-lime.png');"></div>
+      </div>
 
-        <div class="riso portrait" role="img" aria-label="vase">
-            <div class="ink orange" style="background-image: url('/images/home/vase-orange.png');"></div>
-            <div class="ink blue" style="background-image: url('/images/home/vase-blue.png');"></div>
-            <div class="ink lime" style="background-image: url('/images/home/vase-lime.png');"></div>
-        </div>
+      <div class="riso" role="img" aria-label="wall">
+        <div class="ink orange" style="background-image: url('/images/home/wall-orange.png');"></div>
+        <div class="ink blue" style="background-image: url('/images/home/wall-blue.png');"></div>
+        <div class="ink lime" style="background-image: url('/images/home/wall-lime.png');"></div>
+      </div>
 
-         <div class="riso" role="img" aria-label="wall">
-            <div class="ink orange" style="background-image: url('/images/home/wall-orange.png');"></div>
-            <div class="ink blue" style="background-image: url('/images/home/wall-blue.png');"></div>
-            <div class="ink lime" style="background-image: url('/images/home/wall-lime.png');"></div>
-        </div>
+      <div class="riso" role="img" aria-label="turtle">
+        <div class="ink orange" style="background-image: url('/images/home/turtle-orange.png');"></div>
+        <div class="ink blue" style="background-image: url('/images/home/turtle-blue.png');"></div>
+        <div class="ink lime" style="background-image: url('/images/home/turtle-lime.png');"></div>
+      </div>
 
-         <div class="riso" role="img" aria-label="turtle">
-            <div class="ink orange" style="background-image: url('/images/home/turtle-orange.png');"></div>
-            <div class="ink blue" style="background-image: url('/images/home/turtle-blue.png');"></div>
-            <div class="ink lime" style="background-image: url('/images/home/turtle-lime.png');"></div>
-        </div>
+      <div class="riso" role="img" aria-label="bird">
+        <div class="ink orange" style="background-image: url('/images/home/bird-orange.png');"></div>
+        <div class="ink blue" style="background-image: url('/images/home/bird-blue.png');"></div>
+        <div class="ink lime" style="background-image: url('/images/home/bird-lime.png');"></div>
+      </div>
 
-        <div class="riso" role="img" aria-label="bird">
-            <div class="ink orange" style="background-image: url('/images/home/bird-orange.png');"></div>
-            <div class="ink blue" style="background-image: url('/images/home/bird-blue.png');"></div>
-            <div class="ink lime" style="background-image: url('/images/home/bird-lime.png');"></div>
-        </div>
-
-        <div class="riso portrait" role="img" aria-label="river">
-            <div class="ink orange" style="background-image: url('/images/home/river-orange.png');"></div>
-            <div class="ink blue" style="background-image: url('/images/home/river-blue.png');"></div>
-            <div class="ink lime" style="background-image: url('/images/home/river-lime.png');"></div>
-        </div>
-        
+      <div class="riso portrait" role="img" aria-label="river">
+        <div class="ink orange" style="background-image: url('/images/home/river-orange.png');"></div>
+        <div class="ink blue" style="background-image: url('/images/home/river-blue.png');"></div>
+        <div class="ink lime" style="background-image: url('/images/home/river-lime.png');"></div>
+      </div>
     </div>
 
     <dialog class="zoom"></dialog>
@@ -68,14 +66,16 @@
     <script>
       const distance = 2;  // how far each ink shifts, in px
 
+      // misregistration: nudge orange and lime in a random direction, blue stays put
       document.querySelectorAll('.orange, .lime').forEach(function (layer) {
-          const angle = Math.random() * 2 * Math.PI;
-          const x = Math.cos(angle) * distance;
-          const y = Math.sin(angle) * distance;
-          layer.style.transform = `translate(${x}px, ${y}px)`;
+        const angle = Math.random() * 2 * Math.PI;
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+        layer.style.transform = `translate(${x}px, ${y}px)`;
       });
 
-     const zoom = document.querySelector('.zoom');
+      // zoom: copy the clicked image into the dialog, click again to close
+      const zoom = document.querySelector('.zoom');
 
       document.querySelectorAll('.grid-gallery .riso').forEach(function (image) {
         image.addEventListener('click', function () {
@@ -84,12 +84,8 @@
         });
       });
 
-    zoom.addEventListener('click', function () { zoom.close(); });
+      zoom.addEventListener('click', function () { zoom.close(); });
     </script>
 
   </body>
 </html>
-
-
-
-    
