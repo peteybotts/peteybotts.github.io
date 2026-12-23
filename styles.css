@@ -150,12 +150,17 @@ nav a[aria-current="page"] { text-decoration: underline; }
   mix-blend-mode: multiply;
 }
 
-/* the fixed widths (360px here, 1080px below) keep the dither dots on whole screen pixels */
+/* fixed widths (360, 720, 1080) keep the dither dots on whole screen pixels */
 .strip img {
   display: block;
   width: 360px;
   image-rendering: pixelated;
   mix-blend-mode: screen;
+}
+
+/* room for photos at double size, still in a column */
+@media (min-width: 760px) {
+  .strip img { width: 720px; }
 }
 
 @media (min-width: 1100px) {
